@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@90,600;90,800&display=block">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font:600 46px/1.25 Archivo,sans-serif;font-stretch:90%;background:var(--f);color:var(--t)}
+.amarelo{--f:#ffd23f;--t:#12355b;--r:#1f7a8c;--m:#12355b;--mt:#fff}
+.verde{--f:#1f7a8c;--t:#fff;--r:#12355b;--m:#ffd23f;--mt:#12355b}
+.azul{--f:#2459a6;--t:#fff;--r:#12355b;--m:#ffd23f;--mt:#12355b}
+#leg{position:absolute;top:250px;left:70px;width:940px;height:230px;display:flex;flex-wrap:wrap;gap:6px 0;justify-content:center;align-content:center;font-size:84px;font-weight:800;line-height:1.1}
+#leg span{padding:2px 14px;border-radius:14px;opacity:.38}#leg .ja{opacity:1}#leg .d{background:var(--m);color:var(--mt)}
+#palco{position:absolute;top:540px;left:70px;width:940px;height:960px}
+.papel{position:absolute;background:#fff;color:#12355b;border-radius:28px;box-shadow:18px 18px 0 var(--r)}
+.chao{position:absolute;bottom:0;left:0;width:1080px;height:360px;background:var(--r)}
+.tela{position:absolute;left:150px;top:130px;width:640px;height:440px;background:#12355b;border:26px solid #1c2733;border-radius:30px;display:grid;place-items:center;color:#fff;font-size:64px;font-weight:800}
+.base{position:absolute;left:60px;top:570px;width:820px;height:64px;background:#dfe7ec;border-radius:8px 8px 44px 44px;border-bottom:16px solid #a9b8c2}
+.base i{position:absolute;left:330px;width:160px;height:20px;background:#a9b8c2;border-radius:0 0 14px 14px}
+.etq{position:absolute;right:0;top:20px;background:#fff;color:#12355b;border:8px solid #12355b;border-radius:22px;padding:22px 40px;font-size:74px;font-weight:800}
+.barra{height:16px;width:380px;background:#ffffff33;border-radius:8px;margin-top:26px}.barra b{display:block;height:100%;background:#ffd23f;border-radius:8px}
+.lin{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 44px;height:118px;border-bottom:3px solid #d5dfe6;font-size:48px;white-space:nowrap}.lin b{font-weight:800}
+.bal{position:absolute;max-width:900px;padding:34px 42px;border-radius:36px;font-size:50px;color:#12355b;background:#fff}
+.meu{right:0;background:#ffd23f;border-bottom-right-radius:6px}.seu{left:0;border-bottom-left-radius:6px}
+.cx{width:62px;height:62px;border:7px solid #12355b;border-radius:14px;flex:none}.cx svg{display:block;width:80px;height:70px;margin:-18px 0 0 -4px}
+</style><body><div class="chao"></div><div id="leg"></div><div id="palco"></div><script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-(1-cl(x))**3;
+const pop=x=>{x=cl(x);return x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2};
+const ent=(t,a,y=70)=>`opacity:${cl((t-a)/.18)};transform:translateY(${(1-pop((t-a)/.45))*y}px)`;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const note=(txt,t,risco=0)=>`<div class="tela"><div>${txt}</div></div>${risco?`<svg style="position:absolute;left:150px;top:130px" width="640" height="440" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-ez((t-.3)/.6)}" d="M430 60 L500 150 L470 190 L570 330"/></svg>`:''}<div class="base"><i></i></div>`;
+const cenas={
+pc:(l,t,d)=>note(`${l.tela}<div class="barra"><b style="width:${100*cl(t/d)}%"></b></div>`,t)+`<div class="etq" style="transform-origin:right top;transform:rotate(7deg) scale(${pop((t-.5)/.45)*(t>.5)})">${l.etiqueta}</div>`,
+conta:(l,t,d)=>{const L=[['Meta do mês','R$ 3.000'],['Gastos do mês','R$ 600'],['Horas cobradas','120 h'],['Minha hora','R$ 30'],['Serviço de 2 horas','mínimo R$ 60']],p=l.passo,n=Math.min(p,5),old=p==2?0:p==4?2:p==5?4:5;
+return `<div class="papel" style="inset:60px 0 auto 0;height:${p==2?352:p==4?590:708}px;overflow:hidden"><div style="background:#1f7a8c;color:#fff;padding:26px 44px;font-size:50px;font-weight:800;height:114px">Exemplo de conta</div>${L.slice(0,n).map(([a,b],i)=>{const k=i-old,at=k<0?-1:(p==2?d*(.38+.34*k):p==4?d*(.1+.45*k):.3),f=i>2;return `<div class="lin" style="${k<0?'':ent(t,at,30)};${f?'background:#ffd23f':''}"><span>${a}</span><b>${b}</b></div>`}).join('')}</div>${p==6?`<div class="etq" style="top:800px;right:0;background:#c8321f;color:#fff;border-color:#fff;font-size:56px;transform:scale(${pop((t-d*.5)/.4)*(t>d*.5)})">R$ 45: abaixo do mínimo</div>`:''}`},
+chat:(l,t,d)=>{const p=l.passo,o=k=>p>k?'':ent(t,k==1?.15:.35);return `<div class="bal meu" style="top:0">Formatação com backup: R$ 120</div><div class="bal seu" style="top:150px;font-weight:800;font-size:66px;${o(1)}">Tá caro 😕</div>${p>1?`<div class="bal meu" style="top:330px;${o(2)}">Nesse valor já entram:<br>${['backup dos arquivos','limpeza interna','programas instalados','teste antes da entrega'].map((x,i)=>`<div style="${p>2?'':ent(t,d*(.4+.14*i),20)}">• ${x}</div>`).join('')}</div>`:''}${p>2?`<div class="bal meu" style="top:740px;${o(3)}">Se preferir, faço sem a limpeza<br>interna, por R$ 95.</div>`:''}`},
+lista:(l,t,d)=>`<div class="papel" style="inset:20px 40px auto 40px;height:800px;padding:110px 60px 0;transform:translateY(${(1-pop(t/.45))*80}px)"><div style="position:absolute;left:290px;top:-34px;width:280px;height:80px;background:#1c2733;border-radius:18px"></div><div style="font-size:66px;font-weight:800;margin-bottom:34px">${l.titulo}</div>${l.itens.map((x,i)=>{const a=d*(.34+.15*i);return `<div style="display:flex;gap:34px;align-items:center;height:128px;font-size:54px;border-top:3px solid #d5dfe6"><div class="cx"><svg viewBox="0 0 80 70" fill="none" stroke="#1f7a8c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-ez((t-a)/.3)}" opacity="${t>a?1:0}" d="M12 38 L32 58 L70 12"/></svg></div>${x}</div>`}).join('')}</div>`,
+risco:(l,t,d)=>note('',t,l.semRisco?0:1)+`<div class="bal seu" style="left:0;top:700px;${ent(t,.5)}">${l.balao||"Não estava assim quando eu trouxe!"}</div>`,
+foto:(l,t,d)=>{const f=cl(1-Math.abs(t-.9)/.14);return note('',9,1)+`<svg style="position:absolute;left:90px;top:70px" width="760" height="600" fill="none" stroke="#ffd23f" stroke-width="16" stroke-linecap="round"><path d="M10 110V10H110M650 10H750V110M750 490V590H650M110 590H10V490"/></svg><div style="position:absolute;inset:60px 80px 280px;background:#fff;opacity:${f*.85}"></div><div class="bal meu" style="top:730px;${ent(t,d*.45)}">Recebi com este risco. Confirma?</div><div class="bal seu" style="top:870px;${ent(t,d*.72)}">Confirmo!</div>`},
+fim:(l,t,d)=>{const p=l.passo,I=['Checklists','Mensagens','Planilha','Guia em PDF'];return `<div class="papel" style="inset:0 40px auto 40px;height:640px;padding:60px;${p==1?ent(t,0):''}"><div style="font-size:104px;font-weight:800;line-height:1">Técnico<br>que Lucra</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px">${I.map((x,i)=>`<div style="background:#e3eff2;border-radius:18px;padding:30px;font-size:46px;${p==1?ent(t,d*(.38+.14*i),30):''}">${x}</div>`).join('')}</div></div>${p==2?`<div style="position:absolute;top:674px;width:100%;text-align:center"><div style="font-size:128px;font-weight:800;line-height:1;${ent(t,.15)}">R$ 24,90</div><div style="font-size:38px;margin-top:10px;${ent(t,.3)}">7 dias para pedir reembolso. Não garante renda.</div><div style="display:inline-block;margin-top:18px;font-size:60px;font-weight:800;opacity:${cl((t-d*.6)/.2)};transform:scale(${1+.04*Math.sin(Math.max(0,t-d*.6)*7)})">Clique em Saiba mais</div></div>`:''}`}};
+function quadro(l,t,d,fala,cor){document.body.className=cor;
+const P=(l.texto||l.voz).split(' '),W=P.map(w=>w.length+2+(/[.,:?!]"?$/.test(w)?3:0)),S=W.reduce((a,b)=>a+b),T=[];let s=0;W.forEach(w=>{T.push(s/S*fala);s+=w});
+const G=[];let g=[];P.forEach((w,i)=>{g.push(i);if(g.length==4||g.map(k=>P[k]).join(' ').length>20||/[.:?!]"?$/.test(w)){G.push(g);g=[]}});if(g.length)G.push(g);
+const at=G.filter(x=>T[x[0]]<=t+.05).pop()||G[0];
+$('leg').innerHTML=at.map(i=>`<span class="${T[i]<=t+.05?'ja':''} ${(l.destaque||[]).includes(P[i])&&T[i]<=t+.05?'d':''}">${esc(P[i])}</span>`).join('');
+$('palco').innerHTML=cenas[l.cena](l,t,d)}
+</script></body></html>

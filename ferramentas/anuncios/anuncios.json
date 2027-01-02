@@ -1,0 +1,48 @@
+{
+  "fim": [
+    {"voz": "Técnico que Lucra. Checklists, mensagens, planilha e um guia em pê dê éfi.", "texto": "Técnico que Lucra. Checklists, mensagens, planilha e um guia em PDF.", "destaque": ["Técnico", "Lucra."], "cena": "fim", "passo": 1},
+    {"voz": "O kit completo sai por vinte e quatro reais e noventa. Clique em saiba mais.", "texto": "O kit completo sai por R$ 24,90. Clique em Saiba mais.", "destaque": ["24,90."], "cena": "fim", "passo": 2}
+  ],
+  "anuncios": [
+    {
+      "id": "preco", "cor": "amarelo",
+      "ganchos": [
+        {"voz": "Quanto você cobra pra formatar um computador?", "destaque": ["formatar"], "cena": "pc", "tela": "Formatação", "etiqueta": "R$ ?"},
+        {"voz": "Preço baixo demais faz o técnico pagar pra trabalhar.", "destaque": ["pagar"], "cena": "pc", "tela": "Conserto", "etiqueta": "− R$"},
+        {"voz": "Não copie o preço do vizinho.", "destaque": ["vizinho."], "cena": "pc", "tela": "Formatação", "etiqueta": "igual ao dele"}
+      ],
+      "corpo": [
+        {"voz": "Faz a conta comigo. Exemplo: meta de três mil por mês e seiscentos de gastos.", "texto": "Faz a conta comigo. Exemplo: meta de 3 mil por mês e 600 de gastos.", "destaque": ["3", "mil", "600"], "cena": "conta", "passo": 2},
+        {"voz": "Com cento e vinte horas cobradas no mês, sua hora precisa valer trinta reais.", "texto": "Com 120 horas cobradas no mês, sua hora precisa valer 30 reais.", "destaque": ["30", "reais."], "cena": "conta", "passo": 4},
+        {"voz": "Um serviço de duas horas, por menos de sessenta, não fecha a conta.", "texto": "Um serviço de 2 horas, por menos de 60, não fecha a conta.", "destaque": ["60,"], "cena": "conta", "passo": 5},
+        {"voz": "A planilha do kit calcula a sua hora e avisa quando o preço está baixo.", "destaque": ["avisa"], "cena": "conta", "passo": 6}
+      ]
+    },
+    {
+      "id": "ta-caro", "cor": "verde",
+      "ganchos": [
+        {"voz": "O cliente respondeu: está caro.", "texto": "O cliente respondeu: \"tá caro\".", "destaque": ["\"tá", "caro\"."], "cena": "chat", "passo": 1},
+        {"voz": "Não dê desconto antes de mandar esta mensagem.", "destaque": ["desconto"], "cena": "chat", "passo": 1},
+        {"voz": "Perdeu o serviço por causa do preço?", "destaque": ["Perdeu"], "cena": "chat", "passo": 1}
+      ],
+      "corpo": [
+        {"voz": "Primeiro, mostre o que está incluso. Backup, limpeza, programas e teste.", "destaque": ["incluso."], "cena": "chat", "passo": 2},
+        {"voz": "Depois, ofereça uma opção menor: menos serviço, por um valor menor.", "destaque": ["opção", "menor:"], "cena": "chat", "passo": 3},
+        {"voz": "O kit traz mensagens prontas para orçamento, está caro, cliente que sumiu e avaliação.", "destaque": ["mensagens", "prontas"], "cena": "lista", "titulo": "Mensagens prontas", "itens": ["Orçamento", "Está caro", "Cliente que sumiu", "Avaliação"]}
+      ]
+    },
+    {
+      "id": "checklist", "cor": "azul",
+      "ganchos": [
+        {"voz": "Esse risco não estava aí. Já ouviu isso de cliente?", "texto": "\"Esse risco não estava aí.\" Já ouviu isso de cliente?", "destaque": ["risco"], "cena": "risco"},
+        {"voz": "Nunca abra um computador sem anotar isto.", "destaque": ["Nunca"], "cena": "risco"},
+        {"voz": "O cliente diz que o notebook ligava. E agora?", "destaque": ["ligava."], "cena": "risco", "balao": "Ele ligava quando eu trouxe!", "semRisco": true}
+      ],
+      "corpo": [
+        {"voz": "Na entrada, anote quatro coisas. Riscos, se o aparelho liga, acessórios e se tem backup.", "texto": "Na entrada, anote 4 coisas. Riscos, se o aparelho liga, acessórios e se tem backup.", "destaque": ["4", "coisas."], "cena": "lista", "titulo": "Entrada do aparelho", "itens": ["Riscos e trincas", "Liga ou não liga", "Carregador e acessórios", "Tem backup?"]},
+        {"voz": "Tire fotos e peça para o cliente confirmar antes de você abrir.", "destaque": ["fotos"], "cena": "foto"},
+        {"voz": "O kit traz checklists de entrada, computador que não liga, formatação e entrega.", "destaque": ["checklists"], "cena": "lista", "titulo": "Checklists do kit", "itens": ["Entrada", "Não liga", "Formatação", "Entrega"]}
+      ]
+    }
+  ]
+}
